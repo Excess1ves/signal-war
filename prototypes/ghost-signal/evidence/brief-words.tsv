@@ -1,0 +1,10 @@
+near future	Kaito Crossing, 2041: autonomous cars with light bars, holo billboards, drones, exo frames and visors on every soldier	evidence/title.png
+call of duty inspired	free-for-all to 30, ADS snap, hit markers, killfeed, regenerating health, minimap red dots on fire, three-lane map, three perk tiers	evidence/play.png
+a classic cod	classic-CoD HUD and loop: kills race to 30 / 10:00, scoreboard on Tab, LOW AMMO / RELOAD prompts, frag indicator, 3 s respawn	evidence/play.png
+classic cod pace	walk 4.7 m/s, sprint 6.6 m/s, 3 s respawns, regen after 4.5 s, short TTK (4 KV-9 hits)	evidence/play.png
+cod gameplay	bots react with a human delay, strafe, burst-fire, throw frags after 2 minutes; death cam turns to the killer	evidence/play.png
+high detail assets	modelled in code: soldiers with plate carriers, pouches, helmets, gear pieces; guns with rails, holo/reflex sights, vents, magazines and a glowing ammo counter; textured facades, wet asphalt, bloom	evidence/figures.png
+ninja	Damper Boots: footsteps carry 0 m, so neither bots nor you hear them; the death screen names it	evidence/loadout.png
+perks are tied to the gear you are wearing	3 slots (head, body, boots), 2 pieces each, one perk per piece; the gear is modelled on your hands and on every bot	evidence/loadout.png
+Multiplayer deathmatch	free-for-all against 6 bots named as bots (no server)	evidence/play.png
+First-person	first-person camera with weapon viewmodel, ADS zoom and sprint bob	evidence/play.png

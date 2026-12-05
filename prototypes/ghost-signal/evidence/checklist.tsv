@@ -1,0 +1,29 @@
+L1	pass	evidence/play.png	night megacity in rain: neon signs, lit facades, shop windows, wet asphalt with puddle reflections, cars with light bars, fog; containers/scaffolding at js/world.js:433; soldiers with gear in figures.png; gun with rail, holo sight, magazine and glowing ammo counter (play.png, js/models.js:351)
+L2	pass	evidence/play.png	killfeed, hit markers, three-tier gear perks on HUD, three-lane map (js/world.js:393-433); near-future exo/visor gear in figures.png
+L3	pass	evidence/play.png	first-person camera with weapon viewmodel; ADS FOV zoom and sprint bob in index.html:393 placeCamera
+F1	pass	index.html:525	ADS with snap (index.html:284 adsT), recoil kick per shot, hit marker X (index.html:544) with sfxHit tick and kill sound, regenerating health after regen_delay, red-edged vignette (index.html:527), damage direction arcs (index.html:572)
+F2	pass	evidence/loadout.png	3 slots x 2 pieces each with perk text; perks applied: comms js/game.js:152, visor tag range index.html:359, exo/plating js/game.js moveSpeed+gearHealth, damper js/game.js:145, grip ADS time/spread index.html:284
+F3	pass	js/game.js	footsteps emit noise radius by walk/sprint/crouch; positional pan + low-pass for you; bots hear via deliverNoises (js/game.js:471); dampers zero the radius
+F4	pass	js/models.js	KV-9, Vex, P-12 (and bots' Lancer DMR) each modelled, own kick/rpm/spread in config.js and own synthesized sound (js/audio.js GUN_SOUND); frags thrown (js/game.js:253); LOW AMMO prompt and low-ammo tick, empty click; sidearm swap seen in scratch run
+F5	pass	evidence/figures.png	6 bots from BOT_SEATS (js/game.js:11): SMG rushers push, carbine riflemen keep 10-26 m, DMR anchors hold lane ends crouched (js/game.js:388); gear modelled on each
+F6	pass	evidence/title.png	map mirrored across x=0 (js/world.js mirror()), three lanes split by blocks cut by alleys, end courtyards loop; pickSpawn scores distance from enemies and the killer (js/game.js:109)
+F7	pass	evidence/play.png	minimap with red dots for 2 s after a bot fires (index.html:504), score race and timer, killfeed, ammo; match point banner (index.html:639); end scoreboard (index.html:660, results scene)
+S1	pass	evidence/loadout.png	gear slots set the perks; gear shown on hands (js/models.js:368) and on bots
+S2	pass	js/game.js	Comms multiplies footstep hearing range and loudness, and pushes screen-edge markers (index.html:579)
+S3	pass	js/game.js	Exo: sprint speed x1.28, 9 s sprint, jump boost, servo whine (index.html:302); moveSpeed in js/game.js
+S4	pass	js/game.js	Damper Boots: footstep radius x0 so bots cannot hear you and you cannot hear damper bots; death screen calls it out (index.html:641)
+S5	pass	evidence/play.png	free-for-all against bots named BOT on the scoreboard; killfeed shows bot-vs-bot kills
+M1	pass	evidence/loadout.png	loadout with mannequin wearing Comms/Exo/Dampers, each card naming its perk
+M2	pass	evidence/loadout.png	PRIMARY row KV-9 / Vex and DEPLOY [ENTER]
+M3	pass	evidence/play.png	spawn in a neon street in rain with minimap and 0 / 30 score on screen
+M4	pass	index.html:302	sprinting with Exo plays the servo whine and uses exo_sprint_mult; the speed is visible only in play
+M5	not_assessed	js/game.js	comms footsteps and edge pulses are built, but whether a bot walks up within 15 s depends on play, and a sound cannot be shown in a shot
+M6	pass	index.html:544	hit markers, kill sound, +100 popup and killfeed line on a kill (js/game.js:187)
+M7	not_assessed	evidence/figures.png	damper-wearing bots and the respawn gear change (L on the death screen, index.html:641) are built; the moment itself is emergent and not shown
+M8	not_assessed	js/game.js	a feel line: needs your play
+C1	not_assessed	js/game.js	rushers path toward other combatants including you; first-fight timing depends on play
+C2	pass	js/game.js	reaction delay and settling aim error (bot_reaction, bot_aim_error), strafing, frags after bot_grenades_after=120 s (js/game.js:429), damper bots in BOT_SEATS
+C3	pass	js/game.js	respawn_time 3 s and streak reset on death
+C4	pass	js/game.js	a bot reaching kill_limit ends the match in DEFEAT; results screen
+C5	pass	evidence/title.png	Recruit/Regular/Veteran on the title; diffScale ramps reaction and aim with match progress (js/game.js:334)
+C6	not_assessed	-	a confidence mark on the Challenge paragraph, not a claim to build

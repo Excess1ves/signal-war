@@ -1,0 +1,164 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-05 03:51:49"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: high-detail 3D near-future megacity district at night in the rain. Wet asphalt reflecting magenta and cyan neon signage, concrete overpasses, shuttered storefronts, parked autonomous cars, cargo containers, scaffolding; rain streaks and distance fog. Bots are fully modelled soldiers in tactical rigs (visors, plate carriers, exo struts) with their gear visible. Detailed weapon viewmodels: rails, optics, magazines, an emissive ammo counter on the receiver. Palette: deep blue-black night; neon magenta and cyan accents; warm sodium-orange streetlights; red for enemy name tags and damage. Signature detail: your gun's ammo counter glows on the receiver and flickers red when low. Every figure drawn, no emoji, no plain circles. Built in code in the browser (modelled geometry, lighting, materials), no imported store assets. *(setting provisional)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: Call of Duty 4 / MW2 multiplayer (pace, ADS snap, hit markers, three-tier perks, killfeed, three-lane maps); Titanfall 2 / Advanced Warfare for the near-future gear *(guessed)*."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 3D · Camera: first person, weapon viewmodel, ADS zoom, sprint bob."
+  - id: F1
+    result: pass
+    evidence: "index.html:525"
+    item: "Classic-CoD gunplay: ADS snap, recoil, hit markers with a tick, kill sound, regenerating health with red-edged screen, damage direction indicators"
+  - id: F2
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "3 gear slots, 2 pieces each, one perk per piece. Head: Comms Headset (enemy footsteps louder, heard farther) · Targeting Visor (enemy name tags from far, less sway) *(guessed)*. Body: Exo Frame (faster, longer sprint) · Ballistic Plating (more health, slower sprint) *(guessed)*. Boots: Damper Boots (silent footsteps, bots can't hear you: ninja) · Grip Boots (faster ADS, steadier aim on the move) *(guessed)*"
+  - id: F3
+    result: pass
+    evidence: "js/game.js"
+    item: "Footstep audio that matters: positional sound; bots hear you and you hear bots, unless dampers"
+  - id: F4
+    result: pass
+    evidence: "js/models.js"
+    item: "Weapons: KV-9 carbine, Vex SMG, sidearm, frag grenades; each with its own kick, flash and sound; low-ammo warning and empty click"
+  - id: F5
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "6 bots, 3 behaviours: SMG rushers, mid-range carbine, anchors holding long lanes; they wear gear too, visibly"
+  - id: F6
+    result: pass
+    evidence: "evidence/title.png"
+    item: "One mirrored three-lane night-city map with loops and cover; spawns away from the killer"
+  - id: F7
+    result: pass
+    evidence: "evidence/play.png"
+    item: "HUD: minimap (bots show when they fire), score, timer, killfeed, ammo, match-point call at 29, end scoreboard"
+  - id: S1
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "gear-tied perk system · in the slice"
+  - id: S2
+    result: pass
+    evidence: "js/game.js"
+    item: "comms (hear footsteps better) · in the slice"
+  - id: S3
+    result: pass
+    evidence: "js/game.js"
+    item: "exo (sprint faster) · in the slice"
+  - id: S4
+    result: pass
+    evidence: "js/game.js"
+    item: "damper boots (like ninja) · in the slice"
+  - id: S5
+    result: pass
+    evidence: "evidence/play.png"
+    item: "multiplayer deathmatch · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "A loadout screen shows three gear slots on a mannequin: Comms Headset, Exo Frame and Damper Boots equipped, each naming its perk."
+  - id: M2
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "Pick carbine or SMG, press Deploy."
+  - id: M3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "You spawn in a neon alley in rain; minimap and score (0/30) on screen."
+  - id: M4
+    result: pass
+    evidence: "index.html:302"
+    item: "Sprint, and the Exo Frame kicks your speed up with a servo whine."
+  - id: M5
+    result: not_run
+    mark: not assessed
+    why: "comms footsteps and edge pulses are built, but whether a bot walks up within 15 s depends on play, and a sound cannot be shown in a shot"
+    evidence: "js/game.js"
+    item: "Within 15 seconds you hear heavy footsteps to the left, louder and clearer thanks to Comms, and a faint marker pulses on the screen edge."
+  - id: M6
+    result: pass
+    evidence: "index.html:544"
+    item: "You ADS at the corner, the bot steps out: hit markers, kill sound, \"+100\", killfeed line."
+  - id: M7
+    result: not_run
+    mark: not assessed
+    why: "damper-wearing bots and the respawn gear change (L on the death screen, index.html:641) are built; the moment itself is emergent and not shown"
+    evidence: "evidence/figures.png"
+    item: "Then a crouch-walking bot you never heard drops you; respawn, and swap your boots at the respawn loadout."
+  - id: M8
+    result: not_run
+    mark: not assessed
+    why: "a feel line: needs your play"
+    evidence: "js/game.js"
+    item: "The hook pays off at the first corner you heard coming."
+  - id: C1
+    result: not_run
+    mark: not assessed
+    why: "rushers path toward other combatants including you; first-fight timing depends on play"
+    evidence: "js/game.js"
+    item: "First fight within 20 seconds."
+  - id: C2
+    result: pass
+    evidence: "js/game.js"
+    item: "Bots react with a human delay, miss sometimes, strafe, and throw grenades from about minute two; some wear Damper Boots, so you can't hear them."
+  - id: C3
+    result: pass
+    evidence: "js/game.js"
+    item: "A death costs a 3-second respawn and your streak."
+  - id: C4
+    result: pass
+    evidence: "js/game.js"
+    item: "You lose when a bot reaches 30 kills first."
+  - id: C5
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Bots get sharper as the match goes on; Recruit / Regular / Veteran on the title screen."
+  - id: C6
+    result: not_run
+    mark: not assessed
+    why: "a confidence mark on the Challenge paragraph, not a claim to build"
+    item: "*(inferred (strong))*"
+measures:
+  - id: step-time
+    value: 10.500
+    unit: ms
+    by: browser
+    detail: "mean 0.279 ms, slowest 10.500 ms, 228 steps"

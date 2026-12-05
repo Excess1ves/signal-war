@@ -1,0 +1,83 @@
+time	2026-12-05 03:51:49
+keep	lines	0	pinned	0
+briefword	a classic cod	shown	evidence/play.png
+briefword	ninja	shown	evidence/loadout.png
+briefword	cod gameplay	shown	evidence/play.png
+briefword	First-person	shown	evidence/play.png
+checklist	L1	unlisted	-	Look: high-detail 3D near-future megacity district at night in the rain. Wet asphalt reflecting magenta and cyan neon signage, concrete overpasses, shuttered storefronts, parked autonomous cars, cargo containers, scaffolding; rain streaks and distance fog. Bots are fully modelled soldiers in tactical rigs (visors, plate carriers, exo struts) with their gear visible. Detailed weapon viewmodels: rails, optics, magazines, an emissive ammo counter on the receiver. Palette: deep blue-black night; neon magenta and cyan accents; warm sodium-orange streetlights; red for enemy name tags and damage. Signature detail: your gun's ammo counter glows on the receiver and flickers red when low. Every figure drawn, no emoji, no plain circles. Built in code in the browser (modelled geometry, lighting, materials), no imported store assets. *(setting provisional)*	
+checklist	L2	unlisted	-	References: Call of Duty 4 / MW2 multiplayer (pace, ADS snap, hit markers, three-tier perks, killfeed, three-lane maps); Titanfall 2 / Advanced Warfare for the near-future gear *(guessed)*.	
+checklist	L3	unlisted	-	View: 3D · Camera: first person, weapon viewmodel, ADS zoom, sprint bob.	
+checklist	F1	unlisted	-	Classic-CoD gunplay: ADS snap, recoil, hit markers with a tick, kill sound, regenerating health with red-edged screen, damage direction indicators	
+checklist	F2	unlisted	-	3 gear slots, 2 pieces each, one perk per piece. Head: Comms Headset (enemy footsteps louder, heard farther) · Targeting Visor (enemy name tags from far, less sway) *(guessed)*. Body: Exo Frame (faster, longer sprint) · Ballistic Plating (more health, slower sprint) *(guessed)*. Boots: Damper Boots (silent footsteps, bots can't hear you: ninja) · Grip Boots (faster ADS, steadier aim on the move) *(guessed)*	
+checklist	F3	unlisted	-	Footstep audio that matters: positional sound; bots hear you and you hear bots, unless dampers	
+checklist	F4	unlisted	-	Weapons: KV-9 carbine, Vex SMG, sidearm, frag grenades; each with its own kick, flash and sound; low-ammo warning and empty click	
+checklist	F5	unlisted	-	6 bots, 3 behaviours: SMG rushers, mid-range carbine, anchors holding long lanes; they wear gear too, visibly	
+checklist	F6	unlisted	-	One mirrored three-lane night-city map with loops and cover; spawns away from the killer	
+checklist	F7	unlisted	-	HUD: minimap (bots show when they fire), score, timer, killfeed, ammo, match-point call at 29, end scoreboard	
+checklist	S1	unlisted	-	gear-tied perk system · in the slice	
+checklist	S2	unlisted	-	comms (hear footsteps better) · in the slice	
+checklist	S3	unlisted	-	exo (sprint faster) · in the slice	
+checklist	S4	unlisted	-	damper boots (like ninja) · in the slice	
+checklist	S5	unlisted	-	multiplayer deathmatch · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	A loadout screen shows three gear slots on a mannequin: Comms Headset, Exo Frame and Damper Boots equipped, each naming its perk.	
+checklist	M2	unlisted	-	Pick carbine or SMG, press Deploy.	
+checklist	M3	unlisted	-	You spawn in a neon alley in rain; minimap and score (0/30) on screen.	
+checklist	M4	unlisted	-	Sprint, and the Exo Frame kicks your speed up with a servo whine.	
+checklist	M5	unlisted	-	Within 15 seconds you hear heavy footsteps to the left, louder and clearer thanks to Comms, and a faint marker pulses on the screen edge.	
+checklist	M6	unlisted	-	You ADS at the corner, the bot steps out: hit markers, kill sound, "+100", killfeed line.	
+checklist	M7	unlisted	-	Then a crouch-walking bot you never heard drops you; respawn, and swap your boots at the respawn loadout.	
+checklist	M8	unlisted	-	The hook pays off at the first corner you heard coming.	
+checklist	C1	unlisted	-	First fight within 20 seconds.	
+checklist	C2	unlisted	-	Bots react with a human delay, miss sometimes, strafe, and throw grenades from about minute two; some wear Damper Boots, so you can't hear them.	
+checklist	C3	unlisted	-	A death costs a 3-second respawn and your streak.	
+checklist	C4	unlisted	-	You lose when a bot reaches 30 kills first.	
+checklist	C5	unlisted	-	Bots get sharper as the match goes on; Recruit / Regular / Veteran on the title screen.	
+checklist	C6	unlisted	-	*(inferred (strong))*	
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/158.0.0.0
+console	play	1639	[.WebGL-0x55240061ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	loadout
+console	play	161	BiquadFilter.frequency.setValueAtTime value 20000 outside nominal range [0, 11025]; value will be clamped.
+scene	play	5	play
+console	play	161	BiquadFilter.frequency.setValueAtTime value 16000 outside nominal range [0, 11025]; value will be clamped.
+digits	log	24px monospace	tabular	0
+digits	log	bold 57px Impact, sans-serif	proportional	9.157
+digits	log	bold 50px Impact, sans-serif	proportional	8.032
+digits	log	bold 58px Impact, sans-serif	proportional	9.317
+digits	log	bold 92px "Arial Black", Impact, sans-serif	tabular	0
+digits	log	bold 84px "Arial Black", sans-serif	tabular	0
+digits	log	bold 16px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.781
+digits	log	500 15px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.545
+digits	log	bold 46px monospace	tabular	0
+digits	log	bold 20px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	4.727
+digits	log	600 14px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.309
+digits	log	bold 15px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.545
+digits	log	bold 40px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	9.453
+digits	log	600 18px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	4.254
+measure	step-time	play	0.279	10.500	228
+lane	play	stop	3.8	3609
+console	play	0	[.WebGL-0x55240061ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x55240061ea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	canvas	622,22,658,36	28.5	18.63	inside	9:57
+text	play	canvas	538,46,580,57	22.5	14.77	inside	YOU 0
+text	play	canvas	627,45,652,58	19.5	7.89	inside	/ 30
+text	play	canvas	691,46,748,57	22.5	5.80	inside	VIPER 1
+text	play	canvas	22,20,66,30	19.5	5.80	inside	Nomad
+text	play	canvas	72,19,135,32	19.5	7.89	inside	[Vex SMG]
+text	play	canvas	141,20,179,30	19.5	5.80	inside	Saber
+text	play	canvas	21,44,56,57	19.5	5.80	inside	Viper
+text	play	canvas	61,43,175,56	19.5	7.89	inside	[KV-9 Carbine] HS
+text	play	canvas	180,44,222,54	19.5	5.80	inside	Wraith
+text	play	canvas	56,672,65,681	18.0	7.87	inside	N
+text	play	canvas	381,685,404,696	21.0	19.07	inside	100
+text	play	canvas	1030,621,1129,632	21.0	7.89	inside	KV-9 CARBINE
+text	play	canvas	1118,634,1159,662	55.5	18.63	inside	30
+text	play	canvas	1167,649,1208,666	25.5	7.89	inside	/ 120
+text	play	canvas	984,580,1028,589	18.0	18.62	inside	COMMS
+text	play	canvas	1090,580,1113,589	18.0	18.62	inside	EXO
+text	play	canvas	1196,580,1247,589	18.0	18.62	inside	DAMPER
+screen	play	drawn
+shot	play	prototypes/ghost-signal/evidence/play.png
+responds	changed	8
