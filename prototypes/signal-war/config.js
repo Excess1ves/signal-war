@@ -7,6 +7,25 @@
 window.CONFIG = {
   seed: 1, // every gameplay random call reads rng(), seeded from this (or ?seed= in the address)
   volume: { value: 0.6, min: 0, max: 1, step: 0.05 },
+
+  // ---- Look: light, reflections, post (read at load; reload the page after changing) ----
+  exposure: { value: 1.25, min: 0.5, max: 2.5, step: 0.05 },
+  sky_light: { value: 1.1, min: 0, max: 3, step: 0.05 },          // the night sky's fill light
+  moon_light: { value: 1.4, min: 0, max: 4, step: 0.05 },         // the shadow-casting moon
+  lamp_intensity: { value: 160, min: 0, max: 400, step: 10 },     // street lamp spot lights
+  lamp_shadows: { value: 4, min: 0, max: 8, step: 1 },            // how many lamps cast shadows
+  fog_density: { value: 0.016, min: 0, max: 0.05, step: 0.001 },
+  ground_roughness: { value: 0.72, min: 0.2, max: 1, step: 0.02 },  // lower: wetter, sharper reflections
+  ground_reflect: { value: 2.2, min: 0, max: 5, step: 0.1 },      // how much of the city the street reflects
+  env_reflect: { value: 1.0, min: 0, max: 3, step: 0.1 },         // reflections on everything else
+  bloom: { value: 0.8, min: 0, max: 2, step: 0.05 },
+  ao: { value: 0.9, min: 0, max: 1, step: 0.05 },                 // contact shadows where surfaces meet (0 = off)
+  saturation: { value: 1.12, min: 0, max: 2, step: 0.02 },
+  contrast: { value: 1.08, min: 0.5, max: 1.6, step: 0.02 },
+  vignette: { value: 0.35, min: 0, max: 1, step: 0.05 },
+  grain: { value: 0.035, min: 0, max: 0.2, step: 0.005 },
+  lightning_every: { value: 40, min: 0, max: 200, step: 5 },      // mean seconds between lightning flashes (0 = none)
+  reverb: { value: 0.32, min: 0, max: 1, step: 0.02 },            // how much the street echoes
   sensitivity: { value: 1.0, min: 0.2, max: 3, step: 0.05 }, // mouse look multiplier (pause screen)
 
   // ---- Match (6v6 Signal War) ----

@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/WP_AR/m4.glb",
+ "triangles_in": 4969224,
+ "triangles_out": 60000,
+ "texture_px": 2048,
+ "min": [
+  -0.26687878370285034,
+  -5.964222509646788e-05,
+  -0.4999799430370331
+ ],
+ "max": [
+  0.2671721577644348,
+  0.5520923137664795,
+  0.5002814531326294
+ ]
+}

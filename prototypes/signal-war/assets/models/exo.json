@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_ExoLite/exo.glb",
+ "triangles_in": 4820458,
+ "triangles_out": 12000,
+ "texture_px": 1024,
+ "min": [
+  -0.249180868268013,
+  -0.001058307127095759,
+  -0.1762961745262146
+ ],
+ "max": [
+  0.2492482215166092,
+  0.9996458888053894,
+  0.17776726186275482
+ ]
+}

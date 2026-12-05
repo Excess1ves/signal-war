@@ -6,6 +6,7 @@ combine all 3
 Ghost Signal multiplayer, combine all 3
 
 1-8: skipped (usual answers taken)
+After play: gameplay feels like it is good, graphics needs serious work, lighting and sound as well. how do we improve? How have some already generated assets in this folder C:\Users\lil_w\OneDrive\Desktop\claudcodexgame\Art\Tripo I also have a tripo 3d subscription to generate assets.
 
 **Pitch:** 6v6 in a rain-soaked neon city: capture radio relays to see the enemy, strip gear off the soldiers you drop, and rank up between matches to unlock more gear.
 
@@ -20,7 +21,7 @@ Ghost Signal multiplayer, combine all 3
 **Intent:**
 
 ## Look and references
-- Look: Ghost Signal's look, kept: high-detail 3D near-future megacity at night in the rain, neon on wet asphalt, fully modelled soldiers with visible gear, detailed guns with a glowing ammo counter. New: three relay masts with dishes and a beacon that glows cyan (yours) or red (theirs), holo letters A/B/C above them; teammates with cyan name tags and armbands, enemies red; gear crates where soldiers fall. Every figure drawn, no emoji, no plain circles. *(provisional)*
+- Look: Ghost Signal's look, kept: high-detail 3D near-future megacity at night in the rain, neon on wet asphalt, fully modelled soldiers with visible gear, detailed guns with a glowing ammo counter. After play: your Tripo rifle (the KV-9 in your hands and the bots'), visor helmet, comms headset, plate carrier, ammo rig, exo frame and damper boots, reduced in Blender and worn by every soldier; streetlamps that light the street and cast shadows, light shafts in the rain, reflections of the real city, contact shadows, lightning with thunder, a colour grade; sound placed in 3D around you with street echo, layered gunshots that arrive late from far away, bullets that whiz past, impacts, rain, distant traffic and sirens. New: three relay masts with dishes and a beacon that glows cyan (yours) or red (theirs), holo letters A/B/C above them; teammates with cyan name tags and armbands, enemies red; gear crates where soldiers fall. Every figure drawn, no emoji, no plain circles. *(provisional)*
 - References: Call of Duty 4 multiplayer (UAV as information, create-a-class, rank-ups and the one-more-match loop, Domination's three points); Ghost Signal (gear as perks) *(guessed)*.
 - View: 3D · Camera: first person, as Ghost Signal.
 
@@ -58,7 +59,7 @@ First fight within 30 seconds at the nearest relay. Enemy bots move in groups of
 - multiplayer · thin stand-in *(guessed)*
 
 ## Keep
--
+- gameplay feels like it is good *(you said)*
 
 ## Avoid
 -

@@ -248,7 +248,7 @@ function stepFeet(ent, speed, dt, match) {
   const heavy = ent.gear.body === 'plating' || ent.gear.body === 'exo';
   const p = match.player;
   if (ent.isPlayer) {
-    sfxStep(heavy, { pan: 0, gain: ent.gear.boots === 'damper' ? 0.05 : 0.16, lp: ent.gear.boots === 'damper' ? 500 : 9000 });
+    sfxStep(heavy, { pan: 0, gain: ent.gear.boots === 'damper' ? 0.05 : 0.16, lp: ent.gear.boots === 'damper' ? 500 : 9000, body: ent.gear.body });
   } else if (r > 0 && p.alive) {
     const enemy = ent.team !== p.team, comms = p.gear.head === 'comms';
     const hearR = r * (comms && enemy ? tune.comms_hear_mult : 1);
@@ -256,7 +256,7 @@ function stepFeet(ent, speed, dt, match) {
     if (d < hearR) {
       const sp = spatial(ent.pos);
       const g = Math.min(1, 0.6 * Math.pow(1 - d / hearR, 1.2) * (comms && enemy ? tune.comms_volume_mult : 1) * (enemy ? 1 : 0.45));
-      sfxStep(heavy, { pan: sp.pan, gain: g, lp: sp.lp });
+      sfxStep(heavy, { pan: sp.pan, gain: g, lp: sp.lp, pos: { x: ent.pos.x, y: ent.pos.y + 0.1, z: ent.pos.z }, body: ent.gear.body });
       const intel = teamRelays(match, p.team) >= tune.intel_relays;
       if (enemy && (comms || intel)) match.commsMarks.push({ x: ent.pos.x, z: ent.pos.z, t: tune.comms_marker_time, life: tune.comms_marker_time, heavy, intel: !comms });
     }
@@ -269,7 +269,7 @@ function spatial(pos) {
   const c = CAM.position; const dx = pos.x - c.x, dz = pos.z - c.z, d = Math.hypot(dx, dz) + 0.001;
   const yaw = LISTENER_YAW; const rx = Math.cos(yaw), rz = -Math.sin(yaw), fx = -Math.sin(yaw), fz = -Math.cos(yaw);
   const side = (dx * rx + dz * rz) / d, front = (dx * fx + dz * fz) / d;
-  return { pan: side * 0.85, gain: 1 / (1 + d / 9), lp: front < -0.2 ? 2400 : 16000, d };
+  return { pan: side * 0.85, gain: 1 / (1 + d / 9), lp: front < -0.2 ? 5000 : 16000, d, pos: { x: pos.x, y: (pos.y || 0) + 1.2, z: pos.z } };
 }
 
 // ---- Radio chatter --------------------------------------------------------------------------------
@@ -373,14 +373,21 @@ function shoot(match, ent, w, spreadDeg) {
     if (hitHead) dmg *= tune.headshot_mult;
     FX.puff(end, hitE.isPlayer);
     applyDamage(match, hitE, dmg, ent, w.type, hitHead, ent.pos);
-  } else if (tW !== Infinity) FX.impact(end, nx, ny, nz);
+  } else if (tW !== Infinity) { FX.impact(end, nx, ny, nz); const si = spatial(end); if (si.d < 35 && match.deployed) sfxImpact(vrand() < 0.3, { gain: Math.min(0.8, si.gain * 2.5), lp: si.lp, pos: { x: end.x, y: end.y, z: end.z } }); }
   ent.firedT = match.t; ent.firedLoud = !s.suppressed;
   match.noises.push({ x: ent.pos.x, z: ent.pos.z, r: s.suppressed ? tune.suppressed_hear_radius : 70, src: ent, kind: 'shot' });
   if (!ent.isPlayer) {
     ent.model.root.updateMatrixWorld(true);
     const m = ent.model.gun.muzzle.getWorldPosition(new THREE.Vector3());
     FX.tracer(m, end); ent.flashT = 0.05;
-    const sp = spatial(ent.pos); sfxGun(w.type, { pan: sp.pan, gain: Math.min(1, sp.gain * 2.2), lp: sp.d > 45 ? 2500 : sp.lp });
+    const sp = spatial(ent.pos); sfxGun(w.type, { pan: sp.pan, gain: Math.min(1, sp.gain * 2.2), lp: sp.lp, pos: sp.pos, d: sp.d });
+    // a bullet that passes close to you cracks and whizzes by on that side
+    const p = match.player;
+    if (p.alive && hitE !== p && match.deployed) {
+      const e = eyePos(p, _v3), seg = end.clone().sub(o), L2 = seg.lengthSq();
+      const k = L2 > 0 ? Math.max(0, Math.min(1, e.clone().sub(o).dot(seg) / L2)) : 0, c = o.clone().addScaledVector(seg, k);
+      if (k > 0.05 && k < 0.98 && c.distanceTo(e) < 2.2) sfxWhiz({ pos: c });
+    }
   } else FX.tracer(VM_MUZZLE_WORLD(), end, true);
 }
 
@@ -413,10 +420,10 @@ function updateFrags(match, dt) {
       if (prev.x <= b.x0 || prev.x >= b.x1) { f.vel.x *= -0.4; f.pos.x = prev.x; } else if (prev.z <= b.z0 || prev.z >= b.z1) { f.vel.z *= -0.4; f.pos.z = prev.z; } else { f.pos.y = b.y1 + 0.06; f.vel.y = Math.abs(f.vel.y) * 0.3; }
       bounced = true;
     }
-    if (bounced && f.vel.length() > 2) { const sp = spatial(f.pos); sfxBounce({ pan: sp.pan, gain: sp.gain * 2, lp: sp.lp }); }
+    if (bounced && f.vel.length() > 2) { const sp = spatial(f.pos); sfxBounce({ pan: sp.pan, gain: sp.gain * 2, lp: sp.lp, pos: { x: f.pos.x, y: f.pos.y, z: f.pos.z } }); }
     f.mesh.position.copy(f.pos); f.mesh.rotation.x += f.vel.length() * dt * 2;
     if (f.fuse <= 0) {
-      FX.explode(f.pos); const sp = spatial(f.pos); sfxExplosion({ pan: sp.pan, gain: Math.min(1, sp.gain * 3), lp: sp.lp });
+      FX.explode(f.pos); const sp = spatial(f.pos); sfxExplosion({ pan: sp.pan, gain: Math.min(1, sp.gain * 3), lp: sp.lp, pos: { x: f.pos.x, y: f.pos.y + 0.5, z: f.pos.z }, d: sp.d });
       for (const e of match.ents) {
         if (!e.alive || (e.team === f.owner.team && e !== f.owner)) continue;
         const c = chestPos(e, new THREE.Vector3()); const d = c.distanceTo(f.pos);

@@ -19,7 +19,15 @@
 <script src="vendor/three.js"></script>
 <script src="config.js"></script>
 <script src="js/tex.js"></script>
+<script src="js/kit.js"></script>
 <script src="js/models.js"></script>
+<script src="assets/models/rifle.js"></script>
+<script src="assets/models/visor.js"></script>
+<script src="assets/models/comms.js"></script>
+<script src="assets/models/plating.js"></script>
+<script src="assets/models/ammorig.js"></script>
+<script src="assets/models/exo.js"></script>
+<script src="assets/models/damper.js"></script>
 <script src="js/world.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
@@ -51,6 +59,8 @@ const glCanvas = document.getElementById('gl');
 const wrap = document.getElementById('wrap');
 const ctx = canvas.getContext('2d');
 let renderer, composer, bloom, viewScale = 1;
+/** The colour grade, after tone mapping: contrast, saturation, a cool shadow tint, vignette and film grain. */
+let GRADE = null;
 function fit() { // fills the window at any size and pixel ratio, 16:9
   const k = Math.min(innerWidth / W, innerHeight / H); viewScale = k;
   const r = k * (devicePixelRatio || 1);
@@ -129,7 +139,7 @@ function tone(freq, dur, type = 'square', vol = 0.3) { blip({ freq, dur, type, g
 // ---- 3D setup -------------------------------------------------------------------------------
 renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: !CHEAP, powerPreference: 'high-performance', preserveDrawingBuffer: CHEAP });
 renderer.setPixelRatio(CHEAP ? 0.5 : Math.min(devicePixelRatio || 1, 1.5));
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = tune.exposure;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = !CHEAP; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 buildTextures(); buildMaterials();
@@ -140,10 +150,34 @@ const rain = makeRain(CHEAP ? 300 : 1800); scene3.add(rain.lines);
 const CAM = new THREE.PerspectiveCamera(78, W / H, 0.05, 700); CAM.rotation.order = 'YXZ';
 let LISTENER_YAW = 0;
 if (!CHEAP) {
+  GRADE = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, sat: { value: tune.saturation }, con: { value: tune.contrast }, vig: { value: tune.vignette }, grain: { value: tune.grain }, time: { value: 0 }, flash: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, con, vig, grain, time, flash; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time) * 43758.5453); }
+      void main(){
+        vec2 d = vUv - 0.5; float r = dot(d, d);
+        vec3 c = vec3(texture2D(tDiffuse, vUv - d * 0.004).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv + d * 0.004).b);
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        c = mix(vec3(l), c, sat);
+        c = (c - 0.5) * con + 0.5;
+        c += vec3(-0.012, 0.0, 0.03) * (1.0 - smoothstep(0.0, 0.35, l)); // cool shadows
+        c += vec3(0.55, 0.62, 0.8) * flash * 0.25;
+        c *= 1.0 - vig * smoothstep(0.08, 0.6, r);
+        c += (hash(vUv * 731.0) - 0.5) * grain;
+        gl_FragColor = vec4(max(c, 0.0), 1.0);
+      }`,
+  });
   composer = new THREE.EffectComposer(renderer);
   composer.addPass(new THREE.RenderPass(scene3, CAM));
-  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), 0.75, 0.55, 0.82); composer.addPass(bloom);
+  if (tune.ao > 0) { // contact shadows where walls meet the street, under cars, around soldiers' feet
+    const gtao = new THREE.GTAOPass(scene3, CAM, W, H);
+    gtao.blendIntensity = tune.ao; gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.0, samples: 12 });
+    composer.addPass(gtao);
+  }
+  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(W, H), tune.bloom, 0.55, 0.8); composer.addPass(bloom);
   composer.addPass(new THREE.OutputPass());
+  composer.addPass(GRADE);
 }
 fit();
 // muzzle and explosion lights live in the scene from the start (no shader rebuilds mid-fight)
@@ -199,6 +233,16 @@ const RELAY_VIS = RELAYS.map((r) => {
   const pulse = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 96), pulseMat); pulse.rotation.x = -Math.PI / 2; pulse.position.set(r.x, 0.06, r.z); scene3.add(pulse);
   return { mast, lightC, letter, letterMat, ringMat, dashMat, prog, progMat, pulse, pulseMat, shownProg: 0, dashes };
 });
+// Reflections: render the finished city into a cube map once, so the wet street, glass, guns and
+// gear reflect the actual neon around them instead of a generic sky.
+let CITY_ENV = ENV;
+if (!CHEAP) {
+  const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  const cc = new THREE.CubeCamera(0.5, 450, rt); cc.position.set(-12, 3.2, 2); scene3.add(cc);
+  rain.lines.visible = false; scene3.environment = null; cc.update(renderer, scene3); rain.lines.visible = true;
+  CITY_ENV = new THREE.PMREMGenerator(renderer).fromCubemap(rt.texture).texture; scene3.remove(cc);
+  scene3.environment = CITY_ENV; scene3.environmentIntensity = tune.env_reflect;
+}
 function ownCol(owner) { return owner === -1 ? OWN_COL.neutral : owner === (M ? M.player.team : 0) ? OWN_COL.ally : OWN_COL.enemy; }
 function updateRelayVis(t) {
   if (!M) return;
@@ -332,7 +376,7 @@ const FX = (() => {
 })();
 
 // ---- First-person view: the gun in your hands, wearing your gear -----------------------------------
-const vmScene = new THREE.Scene(); vmScene.environment = ENV;
+const vmScene = new THREE.Scene(); vmScene.environment = typeof CITY_ENV !== 'undefined' ? CITY_ENV : ENV;
 const vmCam = new THREE.PerspectiveCamera(54, W / H, 0.01, 10);
 vmScene.add(new THREE.HemisphereLight(0x6070a0, 0x201018, 1.3));
 const vmKey = new THREE.DirectionalLight(0xc0d0ff, 1.6); vmKey.position.set(-1, 2, 1); vmScene.add(vmKey);
@@ -573,6 +617,7 @@ function updateViewModel(dt) {
   pos.y -= reloadK * 0.06 + swapK * 0.25 + throwK * 0.2;
   pos.x -= sb * 0.03; pos.y -= sb * 0.03;
   g.group.position.copy(pos);
+  if (g.reticle) g.reticle.visible = a > 0.85;
   g.group.rotation.set(M.recoilV * 0.06 + reloadK * 0.35 - sb * 0.35 + swapK * 0.6, sb * 0.65 + reloadK * 0.2, reloadK * 0.6 + sb * 0.25);
   if (g.mag) { const dropK = w.reloadT > 0 ? Math.max(0, Math.sin(Math.min(1, (1 - w.reloadT / s.reload) * 1.4) * Math.PI)) : 0; g.mag.position.y = (g.type === 'p12' ? -0.03 : -0.03) - dropK * 0.18; g.mag.visible = dropK < 0.95; }
   if (g.flashT > 0) { g.flashT -= dt; g.flash.visible = true; g.flash.material.rotation = vrand() * 6; const sc = 0.12 + vrand() * 0.08; g.flash.scale.set(sc, sc, 1); vmFlash.intensity = 3; vmFlash.position.set(pos.x, pos.y + 0.03, pos.z - 0.5); }
@@ -603,8 +648,21 @@ function animateWorld(dt, t) {
   }
   FX.steam(dt, t);
 }
+const SKY = { next: 12, flash: 0, base: null };
+/** Lightning: two quick flashes that light the street, and thunder a moment later. Visual only. */
+function updateSky(dt) {
+  if (!WORLD.hemi || tune.lightning_every <= 0) return;
+  if (SKY.base === null) SKY.base = WORLD.hemi.intensity;
+  SKY.next -= dt;
+  if (SKY.next <= 0) { SKY.next = tune.lightning_every * (0.5 + vrand()); SKY.flash = 0.55; sfxThunder(0.6 + vrand() * 2.2); }
+  SKY.flash = Math.max(0, SKY.flash - dt);
+  const k = SKY.flash > 0.4 ? 1 : SKY.flash > 0.3 ? 0.15 : SKY.flash > 0.12 ? 0.8 * (SKY.flash / 0.3) : 0;
+  WORLD.hemi.intensity = SKY.base + k * 7;
+  if (GRADE) { GRADE.uniforms.flash.value = k; GRADE.uniforms.time.value = (GRADE.uniforms.time.value + dt) % 100; }
+}
 function render3D(withView) {
   const t = clock.now(); const dt = Math.min(0.1, Math.max(0, t - lastDraw)); lastDraw = t;
+  updateSky(dt); updateListener();
   updateRain(rain, CAM.position.x, CAM.position.z, dt);
   FX.update(dt); animateWorld(dt, M ? M.t + t * 0 : t); updateRelayVis(M ? M.t : t);
   if (withView && M) { updateBotsVisual(dt); }
@@ -979,9 +1037,10 @@ const FIGS = [
   { name: 'Your default kit', sub: 'KV-9 · Comms · Exo · Dampers', gear: { head: 'comms', body: 'exo', boots: 'damper' }, w: 'kv9', look: 0, acc: TEAM_HEX[0] },
 ];
 const FIG_X = (i) => -3.5 + i * 1.4;
-let fgBuilt = false;
+let fgBuilt = false, fgRebuild = false;
 function buildFigures() {
   if (fgBuilt) return; fgBuilt = true;
+  if (fgRebuild) { FIGS.forEach((f, i) => { const s = makeSoldier(f.gear, f.w, f.look, f.acc); s.root.position.set(FIG_X(i), 0, 0); s.root.rotation.y = Math.PI - 0.45; animateSoldier(s, 0, 0, 0, 0, 0, 0); fgScene.add(s.root); f.obj = s; }); return; }
   fgScene.add(new THREE.HemisphereLight(0x9aa8d0, 0x302030, 2.2));
   const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-3, 5, 8); fgScene.add(key);
   const fill = new THREE.DirectionalLight(0x29e6ff, 1.2); fill.position.set(4, 1, 6); fgScene.add(fill);
@@ -1194,6 +1253,15 @@ window.game = {
 
 loadProfile();
 reset();
+// The Tripo models decode in the background; once they are ready every soldier, the guns in your
+// hands, the loadout mannequin and the figures are rebuilt with them. Until then the coded ones show.
+loadKit(() => {
+  if (M) for (const e of M.ents) if (!e.isPlayer) buildBotModel(e);
+  if (M && M.player) buildViewGuns({ primary: M.player.weapons.primary.type, head: M.player.gear.head, body: M.player.gear.body, boots: M.player.gear.boots });
+  if (mannequin) rebuildMannequin();
+  if (fgBuilt) { for (const f of FIGS) if (f.obj) fgScene.remove(f.obj.root); fgBuilt = false; fgRebuild = true; }
+  events.push({ type: 'kit', loaded: Object.keys(KIT.parts), failed: KIT.failed });
+});
 scene = params.get('scene') || 'title';
 if (scene === 'play') deployPlayer();
 if (scene === 'loadout') openLoadout('title');

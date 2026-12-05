@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_CommsRig/Comms.glb",
+ "triangles_in": 4736286,
+ "triangles_out": 10000,
+ "texture_px": 1024,
+ "min": [
+  -0.3824089765548706,
+  0.00036104314494878054,
+  -0.24852310121059418
+ ],
+ "max": [
+  0.38250282406806946,
+  1.0016515254974365,
+  0.24893537163734436
+ ]
+}

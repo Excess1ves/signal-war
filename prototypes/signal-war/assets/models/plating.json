@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_PlateCarrier/platecarrier.glb",
+ "triangles_in": 4950906,
+ "triangles_out": 14000,
+ "texture_px": 1024,
+ "min": [
+  -0.39499393105506897,
+  -0.0005097374087199569,
+  -0.278774231672287
+ ],
+ "max": [
+  0.39326560497283936,
+  1.002683401107788,
+  0.2798891067504883
+ ]
+}

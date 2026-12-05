@@ -108,7 +108,8 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
     B(knee, 0.12, 0.12, 0.05, MAT.polymerDark, 0, -0.03, -0.075, -0.15); // knee pad
     const ankle = new THREE.Group(); ankle.position.set(0, -0.44, 0.02); knee.add(ankle);
     // boots per gear
-    if (gear.boots === 'damper') {
+    if (gear.boots === 'damper' && kitHas('damper')) { /* the Tripo boots, worn below */ }
+    else if (gear.boots === 'damper') {
       B(ankle, 0.13, 0.14, 0.27, MAT.polymerDark, 0, -0.02, -0.05);
       B(ankle, 0.15, 0.06, 0.3, MAT.rubber, 0, -0.1, -0.05); // thick soft sole
       B(ankle, 0.152, 0.015, 0.24, MAT.cyan, 0, -0.1, -0.05); // damper pad glow
@@ -123,7 +124,7 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
       B(ankle, 0.125, 0.035, 0.27, MAT.rubber, 0, -0.09, -0.05);
     }
     // body gear on legs
-    if (gear.body === 'exo') {
+    if (gear.body === 'exo' && !kitHas('exo')) {
       B(thigh, 0.025, 0.4, 0.03, MAT.gunmetal, 0.1 * side, -0.21, 0.0);
       C(thigh, 0.035, 0.03, MAT.cyan, 0.105 * side, 0, 0, 'x', 14);
       C(thigh, 0.045, 0.04, MAT.gunmetal, 0.1 * side, 0, 0, 'x', 14);
@@ -140,7 +141,9 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
   const chest = new THREE.Group(); spine.add(chest);
   limb(chest, V(0, 0.05, 0), V(0, 0.48, 0), 0.17, camo);
   B(chest, 0.36, 0.3, 0.26, camo, 0, 0.36, 0);
-  // plate carrier with pouches
+  // plate carrier with pouches (the coded one, when no Tripo vest is loaded)
+  const vestKit = gear.body === 'plating' ? kitHas('plating') : kitHas('ammorig');
+  if (!vestKit) {
   B(chest, 0.39, 0.34, 0.06, carrierMat, 0, 0.32, -0.13);
   B(chest, 0.39, 0.34, 0.06, carrierMat, 0, 0.32, 0.13);
   for (let i = -1; i <= 1; i++) {
@@ -150,17 +153,18 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
   B(chest, 0.1, 0.08, 0.04, MAT.polymerDark, 0.12, 0.42, -0.17); // radio pouch
   C(chest, 0.008, 0.2, MAT.black, 0.15, 0.55, -0.1, 'y', 6); // radio whip
   B(chest, 0.06, 0.02, 0.005, accentMat, -0.12, 0.44, -0.165); // ID strip, the bot's colour
+  }
   // backpack / battery
   B(chest, 0.3, 0.32, 0.12, carrierMat, 0, 0.32, 0.21);
   B(chest, 0.26, 0.05, 0.13, MAT.polymerDark, 0, 0.47, 0.21);
-  if (gear.body === 'exo') {
+  if (gear.body === 'exo' && !kitHas('exo')) {
     // spine actuator, battery cells, shoulder frames
     for (let i = 0; i < 5; i++) B(chest, 0.07, 0.055, 0.06, MAT.gunmetal, 0, 0.12 + i * 0.075, 0.3);
     B(chest, 0.02, 0.36, 0.02, MAT.cyan, 0, 0.3, 0.335);
     B(chest, 0.22, 0.12, 0.08, MAT.gunmetal, 0, 0.5, 0.29);
     for (const s of [-1, 1]) { B(chest, 0.03, 0.12, 0.3, MAT.gunmetal, 0.2 * s, 0.55, 0.05); C(chest, 0.035, 0.04, MAT.cyan, 0.22 * s, 0.55, 0.0, 'x', 12); }
     B(hips, 0.36, 0.05, 0.05, MAT.gunmetal, 0, 0.04, 0.13);
-  } else if (gear.body === 'plating') {
+  } else if (gear.body === 'plating' && !kitHas('plating')) {
     B(chest, 0.42, 0.38, 0.08, MAT.plateTan, 0, 0.33, -0.17);
     B(chest, 0.3, 0.12, 0.04, MAT.plate, 0, 0.42, -0.22);
     for (const s of [-1, 1]) {
@@ -175,12 +179,16 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), MAT.balaclava); head.scale.set(1, 1.12, 1.05); head.position.y = 0.1; head.castShadow = true; neck.add(head);
   limb(neck, V(0, -0.06, 0), V(0, 0.04, 0), 0.06, MAT.balaclava);
   // eyes strip of skin, goggles or visor
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.138, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), carrierMat);
-  helmet.position.y = 0.13; helmet.castShadow = true; neck.add(helmet);
-  B(neck, 0.29, 0.02, 0.22, carrierMat, 0, 0.115, 0.01); // brim
-  B(neck, 0.05, 0.05, 0.03, MAT.black, 0, 0.21, -0.125); // NVG shroud
-  for (const s of [-1, 1]) B(neck, 0.012, 0.02, 0.18, MAT.gunmetal, 0.135 * s, 0.17, 0); // side rails
-  if (gear.head === 'comms') {
+  const headKit = (gear.head === 'comms' || gear.head === 'visor') && kitHas(gear.head);
+  if (!headKit) {
+    const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.138, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), carrierMat);
+    helmet.position.y = 0.13; helmet.castShadow = true; neck.add(helmet);
+    B(neck, 0.29, 0.02, 0.22, carrierMat, 0, 0.115, 0.01); // brim
+    B(neck, 0.05, 0.05, 0.03, MAT.black, 0, 0.21, -0.125); // NVG shroud
+    for (const s of [-1, 1]) B(neck, 0.012, 0.02, 0.18, MAT.gunmetal, 0.135 * s, 0.17, 0); // side rails
+  }
+  if (headKit) { /* the Tripo helmet or headset, worn below */ }
+  else if (gear.head === 'comms') {
     for (const s of [-1, 1]) {
       C(neck, 0.06, 0.045, MAT.polymerDark, 0.13 * s, 0.08, 0, 'x', 16);
       C(neck, 0.045, 0.05, MAT.polymer, 0.135 * s, 0.08, 0, 'x', 16);
@@ -222,6 +230,12 @@ function makeSoldier(gear, weapon, look = 0, accent = 0xff2fb0) {
   for (const e of [rElbow, lElbow]) B(chest, 0.09, 0.09, 0.07, MAT.polymerDark, e.x, e.y, e.z);
   for (const [sh, el] of [[rShoulder, rElbow], [lShoulder, lElbow]]) { const m = sh.clone().lerp(el, 0.35); limb(chest, m.clone().add(V(0, 0.03, 0)), m.clone().add(V(0, -0.03, 0)), 0.068, accentMat); }
   if (gear.body === 'exo') { limb(chest, rShoulder.clone().add(V(0.04, 0, 0)), rElbow.clone().add(V(0.05, 0, 0)), 0.014, MAT.gunmetal); limb(chest, lShoulder.clone().add(V(-0.04, 0, 0)), lElbow.clone().add(V(-0.05, 0, 0)), 0.014, MAT.gunmetal); }
+  // the Tripo gear pieces, riding the body groups
+  const rig = { hips, chest, neck, legs };
+  if (headKit) wearKit(rig, gear.head);
+  if (vestKit) wearKit(rig, gear.body === 'plating' ? 'plating' : 'ammorig');
+  if (gear.body === 'exo' && kitHas('exo')) wearKit(rig, 'exo');
+  if (gear.boots === 'damper' && kitHas('damper')) wearKit(rig, 'damper');
   root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return { root, hips, legs, spine, chest, neck, gun, phase: 0, gear, weapon };
 }
@@ -255,7 +269,8 @@ function makeGunModel(variant, view) {
   const muzzle = new THREE.Object3D(); g.add(muzzle); out.muzzle = muzzle;
   const P = MAT.polymer, D = MAT.polymerDark, M = MAT.gunmetal, K = MAT.black;
   const accent = type === 'vex' ? MAT.magenta : MAT.cyan;
-  if (type === 'kv9') {
+  if (type === 'kv9' && kitHas('rifle')) kitRifle(g, out, view); // the Tripo rifle
+  else if (type === 'kv9') {
     B(g, 0.05, 0.065, 0.22, P, 0, 0, -0.02); // lower
     B(g, 0.052, 0.048, 0.3, M, 0, 0.055, -0.05); // upper
     B(g, 0.03, 0.012, 0.34, K, 0, 0.085, -0.07); // rail
@@ -344,9 +359,10 @@ function makeGunModel(variant, view) {
     muzzle.position.set(0, 0.03, -0.9);
   }
   if (variant === 'kv9s') { // suppressor
-    C(g, 0.022, 0.2, MAT.black, 0, 0.04, -0.76, 'z', 16);
-    for (let i = 0; i < 4; i++) C(g, 0.0235, 0.006, MAT.gunmetal, 0, 0.04, -0.68 - i * 0.05, 'z', 16);
-    muzzle.position.set(0, 0.04, -0.87);
+    const mz = out.kit ? muzzle.position.z + 0.04 : -0.66; // the suppressor screws onto the muzzle
+    C(g, 0.022, 0.2, MAT.black, 0, 0.04, mz - 0.1, 'z', 16);
+    for (let i = 0; i < 4; i++) C(g, 0.0235, 0.006, MAT.gunmetal, 0, 0.04, mz - 0.02 - i * 0.05, 'z', 16);
+    muzzle.position.set(0, 0.04, mz - 0.21);
   } else if (variant === 'vex2') { // extended magazine
     B(out.mag, 0.03, 0.12, 0.048, MAT.polymerDark, 0, -0.25, 0.005, 0.05);
     B(out.mag, 0.034, 0.015, 0.052, MAT.magenta, 0, -0.31, 0.008, 0.05);
@@ -357,7 +373,7 @@ function makeGunModel(variant, view) {
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.044, 0.022), mat);
-    if (type === 'kv9') { plane.position.set(-0.0275, 0.06, -0.04); plane.rotation.y = -Math.PI / 2 + 0.25; }
+    if (type === 'kv9') { plane.position.set(out.kit ? -out.counterX - 0.004 : -0.0275, 0.06, -0.04); plane.rotation.y = -Math.PI / 2 + 0.25; }
     else if (type === 'vex') { plane.position.set(-0.0285, 0.03, -0.02); plane.rotation.y = -Math.PI / 2 + 0.25; }
     else { plane.position.set(0, 0.058, 0.036); plane.scale.set(0.6, 0.6, 1); }
     g.add(plane);

@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_OpticVisor/visor.glb",
+ "triangles_in": 4925154,
+ "triangles_out": 12000,
+ "texture_px": 1024,
+ "min": [
+  -0.42538994550704956,
+  -0.0013153307372704148,
+  -0.44243550300598145
+ ],
+ "max": [
+  0.4257209897041321,
+  0.9985187649726868,
+  0.4427592158317566
+ ]
+}

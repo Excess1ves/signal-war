@@ -186,13 +186,22 @@ function boxGeoTiled(w, h, d, tile, tileH) {
   return g;
 }
 
+// A light shaft: a soft cone of light through the rain under each street lamp.
+const SHAFT_GEO = new THREE.ConeGeometry(3.0, 6.6, 24, 1, true);
+const SHAFT_MAT = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+  uniforms: { color: { value: new THREE.Color(1.0, 0.62, 0.3) }, strength: { value: 0.16 } },
+  vertexShader: 'varying float h; varying vec3 n; varying vec3 v; void main(){ h = position.y / 6.6 + 0.5; vec4 w = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-w.xyz); gl_Position = projectionMatrix * w; }',
+  fragmentShader: 'uniform vec3 color; uniform float strength; varying float h; varying vec3 n; varying vec3 v; void main(){ float f = pow(abs(dot(n, v)), 2.0); float a = strength * f * (0.25 + 0.75 * h) * smoothstep(0.0, 0.25, h); gl_FragColor = vec4(color * a, a); }',
+});
 function buildWorld(scene, cheap) {
+  WORLD.shadowLamps = 0;
   const S = new THREE.Group(); // static, merged at the end
   const A = new THREE.Group(); scene.add(A); // animated
   const std = (o) => new THREE.MeshStandardMaterial(o);
   const glowAdd = (color, op = 1) => new THREE.MeshBasicMaterial({ map: TEX.glow, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   const M = {
-    ground: std({ map: TEX.asphalt, roughnessMap: TEX.asphaltRough, bumpMap: TEX.asphaltBump, bumpScale: 0.6, roughness: 1, metalness: 0.15, envMapIntensity: 1.4 }),
+    ground: std({ map: TEX.asphalt, roughnessMap: TEX.asphaltRough, bumpMap: TEX.asphaltBump, bumpScale: 0.6, roughness: tune.ground_roughness, metalness: 0.2, envMapIntensity: tune.ground_reflect }),
     sidewalk: std({ map: TEX.concrete, bumpMap: TEX.concreteBump, bumpScale: 0.5, color: 0x8a8c92, roughness: 0.55, metalness: 0.05 }),
     concrete: std({ map: TEX.concrete, bumpMap: TEX.concreteBump, bumpScale: 0.8, color: 0x9a9ca4, roughness: 0.75 }),
     roof: std({ color: 0x1b1d22, roughness: 0.9 }),
@@ -379,7 +388,14 @@ function buildWorld(scene, cheap) {
     const pool = new THREE.Mesh(new THREE.CircleGeometry(3.2, 24), new THREE.MeshBasicMaterial({ map: TEX.glow, color: 0xff9030, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
     pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.025, -1.9); g.add(pool);
     addSolid(x, z, 0.3, 0.3, 7, 0, false);
-    if (light) { const pl = new THREE.PointLight(0xff9a40, 40, 22, 2); g.updateMatrixWorld(true); pl.position.copy(new THREE.Vector3(0, 6.4, -1.9).applyMatrix4(g.matrixWorld)); scene.add(pl); WORLD.lights.push(pl); }
+    g.updateMatrixWorld(true);
+    const head = new THREE.Vector3(0, 6.7, -1.9).applyMatrix4(g.matrixWorld);
+    const shaft = new THREE.Mesh(SHAFT_GEO, SHAFT_MAT); shaft.position.copy(head).setY(head.y - 3.3); shaft.userData.keep = true; A.add(shaft);
+    if (light) {
+      const sp = new THREE.SpotLight(0xffa050, tune.lamp_intensity, 26, 0.78, 0.65, 1.6); sp.position.copy(head);
+      sp.target.position.copy(head).setY(0); scene.add(sp); scene.add(sp.target); WORLD.lights.push(sp);
+      if (!cheap && WORLD.shadowLamps < tune.lamp_shadows) { WORLD.shadowLamps++; sp.castShadow = true; sp.shadow.mapSize.set(512, 512); sp.shadow.bias = -0.0008; sp.shadow.normalBias = 0.03; sp.shadow.camera.near = 0.5; sp.shadow.camera.far = 14; }
+    }
   }
   function planter(x, z) {
     B(S, 3.2, 0.9, 1.1, M.concrete, x, 0.45, z);
@@ -475,15 +491,15 @@ function buildWorld(scene, cheap) {
   }
 
   // ---- lighting ----
-  scene.add(new THREE.HemisphereLight(0x3a4670, 0x1a0f18, 0.9));
-  const moon = new THREE.DirectionalLight(0x8fa6ff, 0.9);
+  const hemi = new THREE.HemisphereLight(0x4a5888, 0x1a0f18, tune.sky_light); scene.add(hemi); WORLD.hemi = hemi;
+  const moon = new THREE.DirectionalLight(0x9fb4ff, tune.moon_light); WORLD.moon = moon;
   moon.position.set(-40, 80, 30); moon.target.position.set(0, 0, 0); scene.add(moon); scene.add(moon.target);
   if (!cheap) {
     moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
     Object.assign(moon.shadow.camera, { left: -75, right: 75, top: 60, bottom: -60, near: 10, far: 200 });
     moon.shadow.bias = -0.0006; moon.shadow.normalBias = 0.04;
   }
-  scene.fog = new THREE.FogExp2(0x0d0f1c, 0.0145);
+  scene.fog = new THREE.FogExp2(0x121828, tune.fog_density);
 
   mergeStatic(S, scene);
   buildNav();

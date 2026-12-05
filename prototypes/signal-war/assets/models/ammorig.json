@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_AmmoRig/vest.glb",
+ "triangles_in": 4790608,
+ "triangles_out": 12000,
+ "texture_px": 1024,
+ "min": [
+  -0.46806997060775757,
+  0.0009553152485750616,
+  -0.34436678886413574
+ ],
+ "max": [
+  0.4669239819049835,
+  1.0016578435897827,
+  0.3451594412326813
+ ]
+}

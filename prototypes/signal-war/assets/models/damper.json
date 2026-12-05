@@ -1,0 +1,16 @@
+{
+ "source": "C:/Users/lil_w/OneDrive/Desktop/claudcodexgame/Art/Tripo/GR_DamperBoots/damperboots.glb",
+ "triangles_in": 4824952,
+ "triangles_out": 12000,
+ "texture_px": 1024,
+ "min": [
+  -0.4520590603351593,
+  -0.00044755017734132707,
+  -0.5015113353729248
+ ],
+ "max": [
+  0.45253944396972656,
+  0.872097373008728,
+  0.5001875162124634
+ ]
+}
