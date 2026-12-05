@@ -1,0 +1,27 @@
+L1	pass	evidence/relay.png	night neon city in rain kept; relay B mast with dish, beacon, holo letter and capture ring (index.html:183 RELAY_VIS), cyan/red owner colours in updateRelayVis; teammates' cyan tags in play.png; gear crate and mast modelled in figures.png (index.html:230 makeCrateMesh); armbands in team colour (js/models.js:223); HUD icons drawn as vectors
+L2	pass	evidence/play.png	sweeps act as the UAV (js/game.js:153 sweep), create-a-class loadout (loadout.png), rank-ups (results.png), three points A/B/C (play.png badges)
+L3	pass	evidence/relay.png	first person with weapon viewmodel, as Ghost Signal
+F1	pass	evidence/results.png	5 bot teammates + you vs 6 bots (js/game.js newMatch); cyan/red name tags (play.png), armbands (js/models.js:223); team scoreboard on Tab and at the end (index.html:896)
+F2	pass	evidence/relay.png	ring capture with capture_time and crowd bonus (js/game.js:170 updateRelays); tick 1 point per relay_tick; sweep every sweep_interval marks enemies on the minimap (index.html:669); intel footstep markers when holding intel_relays (js/game.js stepFeet, red edge markers in drawHUD)
+F3	pass	evidence/loadout.png	Comms, Visor, Jammer head; Exo, Plating; Dampers, Grip; Jammer skipped by sweep() and drones (js/game.js:153) and shortens enemy tag range (index.html matchStep)
+F4	pass	index.html:454	every death drops a crate with the dead soldier's gear (js/game.js:216 dropCrate); HUD shows its three pieces; tap F picks, hold F take_hold swaps one piece (js/game.js:220 takeFromCrate); view hands rebuilt (onPlayerGearChanged)
+F5	pass	evidence/relay.png	3-kill streak gives drone ready (js/game.js kill), key 4 launches it (index.html:454 block), it sweeps every drone_pulse for drone_time 15 s (js/game.js:199); SQUAD DRONE seen in results run
+F6	pass	evidence/loadout.png	XP saved in localStorage (js/game.js:644); ranks unlock Jammer, Grip, KV-9 S, Vex Mk2 (js/game.js:335), locked cards show RANK n on the loadout
+F7	pass	js/game.js	planBot spreads bots over relays by load (about 2 each), rushers detour to flank, anchors defend held relays; bots go for crates they pass (bot_salvage_chance) and swap a piece; caps credited in results.png
+S1	pass	evidence/relay.png	relays built and captured by bots (results.png CAPS column)
+S2	pass	index.html:454	crates and take-gear built as F4
+S3	pass	evidence/results.png	XP breakdown, rank bar, next unlock; rank-up line when the rank changes (index.html:1141 drawXP)
+S4	pass	js/game.js	the one killstreak, the recon drone, works at its simplest
+S5	pass	evidence/results.png	11 bots named as bots fill both teams on one machine
+M1	pass	evidence/loadout.png	three gear slots, Rank 1, 0 XP, "Rank 2 unlocks Jammer Headset"
+M2	pass	evidence/play.png	you spawn on the west side with your squad (pickSpawn side bias); "Moving on A" call seen in relay run; badges A B C grey at start
+M3	pass	evidence/relay.png	ring fills cyan with a progress arc in the world and on the badge; capture pops "+50 RELAY X" (xp_capture); sweep pulses red dots onto the minimap
+M4	pass	index.html:454	crate drops on a kill, the crate panel lists the dead soldier's pieces, hold F takes the one picked and the gear slot changes; Jammer hides you from enemy sweeps (js/game.js:153); not taken in a scripted run, built in code
+M5	not_assessed	-	the payoff moment is a feeling during play; only the person's play can show it
+C1	pass	evidence/relay.png	six kills by 9:46 around relay B
+C2	pass	js/game.js	bots spread about two per relay, rushers flank, frags after bot_grenades_after (120 s), Jammer worn by some bots (botGear draws from all head pieces)
+C3	pass	js/game.js	an enemy-held relay sweeps you and shows ENEMY SWEEP: YOU ARE ON THEIR MAP with a warning tone
+C4	pass	js/game.js	respawn_time 3, streak reset in kill(), dropCrate on every death
+C5	pass	evidence/results.png	defeat paid +250 (xp_loss)
+C6	pass	evidence/title.png	Regular selected by default, Recruit and Veteran beside it
+C7	not_assessed	-	a "(provisional)" marker, not a sentence

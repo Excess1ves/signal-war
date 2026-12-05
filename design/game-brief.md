@@ -1,66 +1,61 @@
-# Game Brief: Ghost Signal *(guessed)*
+# Game Brief: Ghost Signal: Signal War *(guessed)*
 
 ## In your words
-a near future fps game where the based near future. I want it to be call of duty inspired with a perk system, but the perks are tied to the gear you are wearing. I want it to feel like a classic cod game and have high detail assets
+thought this was going to be a mp game
+combine all 3
+Ghost Signal multiplayer, combine all 3
 
-1. Session: Multiplayer deathmatch
-2. Gear perks: perk 1 can be comms where you hear footsteps better perk 2 can be exo where you spint faster and perk 3 can be damper boots which would be like ninja
-3. Perk count: 3 slots
-4. Feel: classic cod pace
-5. Look: Usual
-6. Challenge: feel like cod gameplay
-7. Goal: usual
-8. Slice or test: usual
+1-8: skipped (usual answers taken)
 
-**Pitch:** A classic-CoD-paced deathmatch in a rain-soaked near-future city where your perks *are* the gear you wear: a comms headset that hears footsteps, an exo frame that sprints faster, damper boots that go silent.
+**Pitch:** 6v6 in a rain-soaked neon city: capture radio relays to see the enemy, strip gear off the soldiers you drop, and rank up between matches to unlock more gear.
 
-**Genre:** First-person shooter + competitive multiplayer (deathmatch vs bots)
+**Genre:** First-person shooter + competitive multiplayer (team deathmatch with objectives, bots in every seat but yours)
 
-**Controls:** WASD move, mouse look, left click fire, right click aim down sights, Shift sprint, C crouch, Space jump, R reload, G frag grenade, 1/2 swap weapon, Tab scoreboard, Esc pause (sensitivity setting) *(inferred (strong))*
+**Controls:** Ghost Signal's, plus F (tap to pick, hold to take) gear from a fallen soldier, 4 to launch the recon drone *(inferred (strong))*
 
-**Question:** Do gear-tied perks make the loadout choice matter in a fast CoD-style deathmatch, hearing a rusher before he rounds the corner?
+**Question:** Do relays (seeing the enemy) and gear salvage (changing your perks mid-match) make every fight a choice of what to grab and where to stand, not just who shoots first?
 
-**Hooks:** Perks are physical gear, one per slot (head / body / boots); you see your gear, and it changes what you hear, how fast you move and how loud you are.
+**Hooks:** Information is the prize: relays light up the enemy for your team, while Jammer gear and Damper Boots hide you; every kill can change your perks.
 
 **Intent:**
 
 ## Look and references
-- Look: high-detail 3D near-future megacity district at night in the rain. Wet asphalt reflecting magenta and cyan neon signage, concrete overpasses, shuttered storefronts, parked autonomous cars, cargo containers, scaffolding; rain streaks and distance fog. Bots are fully modelled soldiers in tactical rigs (visors, plate carriers, exo struts) with their gear visible. Detailed weapon viewmodels: rails, optics, magazines, an emissive ammo counter on the receiver. Palette: deep blue-black night; neon magenta and cyan accents; warm sodium-orange streetlights; red for enemy name tags and damage. Signature detail: your gun's ammo counter glows on the receiver and flickers red when low. Every figure drawn, no emoji, no plain circles. Built in code in the browser (modelled geometry, lighting, materials), no imported store assets. *(setting provisional)*
-- References: Call of Duty 4 / MW2 multiplayer (pace, ADS snap, hit markers, three-tier perks, killfeed, three-lane maps); Titanfall 2 / Advanced Warfare for the near-future gear *(guessed)*.
-- View: 3D · Camera: first person, weapon viewmodel, ADS zoom, sprint bob.
+- Look: Ghost Signal's look, kept: high-detail 3D near-future megacity at night in the rain, neon on wet asphalt, fully modelled soldiers with visible gear, detailed guns with a glowing ammo counter. New: three relay masts with dishes and a beacon that glows cyan (yours) or red (theirs), holo letters A/B/C above them; teammates with cyan name tags and armbands, enemies red; gear crates where soldiers fall. Every figure drawn, no emoji, no plain circles. *(provisional)*
+- References: Call of Duty 4 multiplayer (UAV as information, create-a-class, rank-ups and the one-more-match loop, Domination's three points); Ghost Signal (gear as perks) *(guessed)*.
+- View: 3D · Camera: first person, as Ghost Signal.
 
 ## First minute
-A loadout screen shows three gear slots on a mannequin: Comms Headset, Exo Frame and Damper Boots equipped, each naming its perk. Pick carbine or SMG, press Deploy. You spawn in a neon alley in rain; minimap and score (0/30) on screen. Sprint, and the Exo Frame kicks your speed up with a servo whine. Within 15 seconds you hear heavy footsteps to the left, louder and clearer thanks to Comms, and a faint marker pulses on the screen edge. You ADS at the corner, the bot steps out: hit markers, kill sound, "+100", killfeed line. Then a crouch-walking bot you never heard drops you; respawn, and swap your boots at the respawn loadout. The hook pays off at the first corner you heard coming.
+Loadout shows your three gear slots and your rank (Rank 1, 0 XP) with the next unlock. Deploy with 5 bot teammates in the west courtyard; teammates call "Moving on B" and push out; the HUD shows relays A, B, C in grey. You sprint to the nearest relay and stand in its ring; it fills cyan, captured, "+50", and a radar sweep pulses enemy red dots onto your minimap. You follow a dot round a corner and win the fight; the enemy drops a gear crate; holding F shows their Jammer Headset; you take it, your head slot changes, and the enemy's sweeps stop seeing you. The hook pays off at the first sweep that shows you an enemy before they show themselves.
 
 ## Challenge
-First fight within 20 seconds. Bots react with a human delay, miss sometimes, strafe, and throw grenades from about minute two; some wear Damper Boots, so you can't hear them. A death costs a 3-second respawn and your streak. You lose when a bot reaches 30 kills first. Bots get sharper as the match goes on; Recruit / Regular / Veteran on the title screen. *(inferred (strong))*
+First fight within 30 seconds at the nearest relay. Enemy bots move in groups of 2-3, contest relays, flank down alleys and throw frags from minute two; some wear Jammers, so sweeps miss them. Losing a relay hands the enemy sweeps of you. A death costs a 3-second respawn, your streak, and drops your gear for anyone to take. A lost match still pays XP. Regular by default; Recruit / Veteran on the title. *(provisional)*
 
 ## Core loop
-- Pick gear (3 slots = 3 perks) and a primary → deploy.
-- Move the lanes, listen, take fights on your terms → kill, score, streak.
-- Die → respawn far from your killer, change gear at the respawn screen.
-- First to 30 kills, or most at 10:00, wins → rematch one key away.
-- Leads: the shooter leads aiming, guns and hit feedback; competitive multiplayer leads the match, score, respawns and bots; your words lead the gear perks.
+- Pick gear and gun → deploy with your squad.
+- Take and hold relays → sweeps show enemies → fight on your terms.
+- Kill → salvage one piece of their gear → your perks change; 3 kills in a row → recon drone.
+- Score 200 or lead at 10:00 → XP → rank up → new gear unlocked → next match.
+- Leads: the shooter leads aiming and guns; competitive multiplayer leads teams, score, respawns and bots; your words lead gear, relays and ranks.
 
 ## Goal & fail state
-- Win: first to 30 kills in free-for-all deathmatch, or most kills at 10:00 *(inferred (strong))*.
-- Lose: a bot gets 30 first or leads at time. End scoreboard; Rematch one key away.
+- Win: your team reaches 200 first (1 per kill, 1 per relay held every 5 s), or leads at 10:00 *(provisional)*.
+- Lose: the enemy team does. End screen: scoreboard, XP earned, rank-up and its unlock; Rematch.
 
 ## Features
-- [x] Classic-CoD gunplay: ADS snap, recoil, hit markers with a tick, kill sound, regenerating health with red-edged screen, damage direction indicators
-- [x] 3 gear slots, 2 pieces each, one perk per piece. Head: Comms Headset (enemy footsteps louder, heard farther) · Targeting Visor (enemy name tags from far, less sway) *(guessed)*. Body: Exo Frame (faster, longer sprint) · Ballistic Plating (more health, slower sprint) *(guessed)*. Boots: Damper Boots (silent footsteps, bots can't hear you: ninja) · Grip Boots (faster ADS, steadier aim on the move) *(guessed)*
-- [x] Footstep audio that matters: positional sound; bots hear you and you hear bots, unless dampers
-- [x] Weapons: KV-9 carbine, Vex SMG, sidearm, frag grenades; each with its own kick, flash and sound; low-ammo warning and empty click
-- [x] 6 bots, 3 behaviours: SMG rushers, mid-range carbine, anchors holding long lanes; they wear gear too, visibly
-- [x] One mirrored three-lane night-city map with loops and cover; spawns away from the killer
-- [x] HUD: minimap (bots show when they fire), score, timer, killfeed, ammo, match-point call at 29, end scoreboard
+- [x] 6v6 team deathmatch: you + 5 bot teammates vs 6 bots; cyan / red name tags and armbands; team scoreboard
+- [x] Three relays (A/B/C): stand in the ring to capture; each held relay ticks score and sends a radar sweep every 10 s that puts enemies on your team's minimap; holding two or more adds enemy footstep markers
+- [x] Gear perks from Ghost Signal plus a third head piece, the Jammer Headset (hidden from sweeps and drones)
+- [x] Gear salvage: fallen soldiers drop a gear crate; hold F to swap one piece into your matching slot
+- [x] Killstreak: recon drone at 3 kills in a row, sweeps the map for 15 s
+- [x] XP and ranks saved in this browser: each rank unlocks a gear piece or gun variant, shown on the loadout
+- [x] Team bots that push relays in groups of 2-3, flank, and pick up gear themselves
 
 ## Your systems
-- gear-tied perk system · in the slice
-- comms (hear footsteps better) · in the slice
-- exo (sprint faster) · in the slice
-- damper boots (like ninja) · in the slice
-- multiplayer deathmatch · thin stand-in *(guessed)*
+- radio relays (Signal War) · in the slice
+- take gear from kills (Salvage Run) · in the slice
+- rank-ups and unlocks (the one-more-match loop) · in the slice *(guessed)*
+- killstreaks · thin stand-in *(guessed)*
+- multiplayer · thin stand-in *(guessed)*
 
 ## Keep
 -
@@ -69,22 +64,19 @@ First fight within 20 seconds. Bots react with a human delay, miss sometimes, st
 -
 
 ## Out of scope
-- Killstreaks (recon drone, airstrike): add it as a feature
-- Weapon attachments and mods: add it as a feature
-- Sound shaped by walls and rooms: add it as a feature
-- Replays and a killcam: add it as a feature
-- Wall runs and slides: change it after play
-- More maps, a campaign: grow it
-- Matches between machines, matchmaking, ranks: needs a server
-- Online: dedicated servers: needs a server, so not built; built instead: 6 bots, named as bots, free-for-all on one machine
+- More killstreaks (sentry, airstrike): add it as a feature
+- More maps: grow it
+- Prestige and seasons: grow it
+- Online matches, matchmaking, ranks shared between players: needs a server
+- Online: dedicated servers: needs a server, so not built; built instead: 11 bots, named as bots, filling both teams on one machine
 
 ## Build order
-1. The slice: one free-for-all match on the three-lane map vs 6 bots: loadout with 3 gear slots, footstep audio, all six perks working, first to 30 or 10 minutes, win/lose scoreboard, rematch.
-2. Tune perk numbers in config.js after play.
+1. The slice: one 6v6 match on Kaito Crossing with relays, sweeps, gear salvage, the drone streak, win or loss, then XP and a rank-up on the end screen.
+2. Tune relay timers, sweep rate and the XP curve in config.js after play.
 
 ---
-**Kill condition:** if the gear choice still doesn't change how you play after two tuning rounds (perks feel like stat noise).
+**Kill condition:** if relays and salvage still don't change where you go and what you wear after two tuning rounds (it plays like Ghost Signal with flags).
 
-**Who it's for / what they feel:** classic CoD multiplayer fans who want that pace with a loadout that changes what they hear and how they move.
+**Who it's for / what they feel:** classic CoD multiplayer fans who want the one-more-match pull and the feeling of out-thinking a lobby, not just out-aiming it.
 
-**Games you love / don't:** love classic Call of Duty (the pace and perks).
+**Games you love / don't:** love classic Call of Duty multiplayer.

@@ -1,0 +1,82 @@
+time	2026-12-05 15:00:45
+keep	lines	0	pinned	0
+briefword	First-person	unlisted
+checklist	L1	pass	evidence/relay.png	Look: Ghost Signal's look, kept: high-detail 3D near-future megacity at night in the rain, neon on wet asphalt, fully modelled soldiers with visible gear, detailed guns with a glowing ammo counter. New: three relay masts with dishes and a beacon that glows cyan (yours) or red (theirs), holo letters A/B/C above them; teammates with cyan name tags and armbands, enemies red; gear crates where soldiers fall. Every figure drawn, no emoji, no plain circles. *(provisional)*	night neon city in rain kept; relay B mast with dish, beacon, holo letter and capture ring (index.html:183 RELAY_VIS), cyan/red owner colours in updateRelayVis; teammates' cyan tags in play.png; gear crate and mast modelled in figures.png (index.html:230 makeCrateMesh); armbands in team colour (js/models.js:223); HUD icons drawn as vectors
+checklist	L2	pass	evidence/play.png	References: Call of Duty 4 multiplayer (UAV as information, create-a-class, rank-ups and the one-more-match loop, Domination's three points); Ghost Signal (gear as perks) *(guessed)*.	sweeps act as the UAV (js/game.js:153 sweep), create-a-class loadout (loadout.png), rank-ups (results.png), three points A/B/C (play.png badges)
+checklist	L3	pass	evidence/relay.png	View: 3D · Camera: first person, as Ghost Signal.	first person with weapon viewmodel, as Ghost Signal
+checklist	F1	pass	evidence/results.png	6v6 team deathmatch: you + 5 bot teammates vs 6 bots; cyan / red name tags and armbands; team scoreboard	5 bot teammates + you vs 6 bots (js/game.js newMatch); cyan/red name tags (play.png), armbands (js/models.js:223); team scoreboard on Tab and at the end (index.html:896)
+checklist	F2	pass	evidence/relay.png	Three relays (A/B/C): stand in the ring to capture; each held relay ticks score and sends a radar sweep every 10 s that puts enemies on your team's minimap; holding two or more adds enemy footstep markers	ring capture with capture_time and crowd bonus (js/game.js:170 updateRelays); tick 1 point per relay_tick; sweep every sweep_interval marks enemies on the minimap (index.html:669); intel footstep markers when holding intel_relays (js/game.js stepFeet, red edge markers in drawHUD)
+checklist	F3	pass	evidence/loadout.png	Gear perks from Ghost Signal plus a third head piece, the Jammer Headset (hidden from sweeps and drones)	Comms, Visor, Jammer head; Exo, Plating; Dampers, Grip; Jammer skipped by sweep() and drones (js/game.js:153) and shortens enemy tag range (index.html matchStep)
+checklist	F4	pass	index.html:454	Gear salvage: fallen soldiers drop a gear crate; hold F to swap one piece into your matching slot	every death drops a crate with the dead soldier's gear (js/game.js:216 dropCrate); HUD shows its three pieces; tap F picks, hold F take_hold swaps one piece (js/game.js:220 takeFromCrate); view hands rebuilt (onPlayerGearChanged)
+checklist	F5	pass	evidence/relay.png	Killstreak: recon drone at 3 kills in a row, sweeps the map for 15 s	3-kill streak gives drone ready (js/game.js kill), key 4 launches it (index.html:454 block), it sweeps every drone_pulse for drone_time 15 s (js/game.js:199); SQUAD DRONE seen in results run
+checklist	F6	pass	evidence/loadout.png	XP and ranks saved in this browser: each rank unlocks a gear piece or gun variant, shown on the loadout	XP saved in localStorage (js/game.js:644); ranks unlock Jammer, Grip, KV-9 S, Vex Mk2 (js/game.js:335), locked cards show RANK n on the loadout
+checklist	F7	noevidence	js/game.js:499	Team bots that push relays in groups of 2-3, flank, and pick up gear themselves	planBot spreads bots over relays by load (about 2 each), rushers detour to flank, anchors defend held relays; bots go for crates they pass (bot_salvage_chance) and swap a piece; caps credited in results.png
+checklist	S1	pass	evidence/relay.png	radio relays (Signal War) · in the slice	relays built and captured by bots (results.png CAPS column)
+checklist	S2	pass	index.html:454	take gear from kills (Salvage Run) · in the slice	crates and take-gear built as F4
+checklist	S3	pass	evidence/results.png	rank-ups and unlocks (the one-more-match loop) · in the slice *(guessed)*	XP breakdown, rank bar, next unlock; rank-up line when the rank changes (index.html:1141 drawXP)
+checklist	S4	noevidence	js/game.js:199	killstreaks · thin stand-in *(guessed)*	the one killstreak, the recon drone, works at its simplest
+checklist	S5	pass	evidence/results.png	multiplayer · thin stand-in *(guessed)*	11 bots named as bots fill both teams on one machine
+checklist	M1	pass	evidence/loadout.png	Loadout shows your three gear slots and your rank (Rank 1, 0 XP) with the next unlock.	three gear slots, Rank 1, 0 XP, "Rank 2 unlocks Jammer Headset"
+checklist	M2	pass	evidence/play.png	Deploy with 5 bot teammates in the west courtyard; teammates call "Moving on B" and push out; the HUD shows relays A, B, C in grey.	you spawn on the west side with your squad (pickSpawn side bias); "Moving on A" call seen in relay run; badges A B C grey at start
+checklist	M3	pass	evidence/relay.png	You sprint to the nearest relay and stand in its ring; it fills cyan, captured, "+50", and a radar sweep pulses enemy red dots onto your minimap.	ring fills cyan with a progress arc in the world and on the badge; capture pops "+50 RELAY X" (xp_capture); sweep pulses red dots onto the minimap
+checklist	M4	pass	index.html:454	You follow a dot round a corner and win the fight; the enemy drops a gear crate; holding F shows their Jammer Headset; you take it, your head slot changes, and the enemy's sweeps stop seeing you.	crate drops on a kill, the crate panel lists the dead soldier's pieces, hold F takes the one picked and the gear slot changes; Jammer hides you from enemy sweeps (js/game.js:153); not taken in a scripted run, built in code
+checklist	M5	not_assessed	-	The hook pays off at the first sweep that shows you an enemy before they show themselves.	the payoff moment is a feeling during play; only the person's play can show it
+checklist	C1	pass	evidence/relay.png	First fight within 30 seconds at the nearest relay.	six kills by 9:46 around relay B
+checklist	C2	noevidence	js/game.js:499	Enemy bots move in groups of 2-3, contest relays, flank down alleys and throw frags from minute two; some wear Jammers, so sweeps miss them.	bots spread about two per relay, rushers flank, frags after bot_grenades_after (120 s), Jammer worn by some bots (botGear draws from all head pieces)
+checklist	C3	noevidence	js/game.js:153	Losing a relay hands the enemy sweeps of you.	an enemy-held relay sweeps you and shows ENEMY SWEEP: YOU ARE ON THEIR MAP with a warning tone
+checklist	C4	pass	js/game.js	A death costs a 3-second respawn, your streak, and drops your gear for anyone to take.	respawn_time 3, streak reset in kill(), dropCrate on every death
+checklist	C5	pass	evidence/results.png	A lost match still pays XP.	defeat paid +250 (xp_loss)
+checklist	C6	pass	evidence/title.png	Regular by default; Recruit / Veteran on the title.	Regular selected by default, Recruit and Veteran beside it
+checklist	C7	not_assessed	-	*(provisional)*	a "(provisional)" marker, not a sentence
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/158.0.0.0
+console	play	1941	[.WebGL-0x9f400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+scene	play	1	loadout
+scene	play	35	play
+digits	log	24px monospace	tabular	0
+digits	log	bold 57px Impact, sans-serif	proportional	9.157
+digits	log	bold 50px Impact, sans-serif	proportional	8.032
+digits	log	bold 58px Impact, sans-serif	proportional	9.317
+digits	log	bold 92px "Arial Black", Impact, sans-serif	tabular	0
+digits	log	bold 84px "Arial Black", sans-serif	tabular	0
+digits	log	bold 16px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.781
+digits	log	800 14px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.309
+digits	log	500 15px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.545
+digits	log	bold 46px monospace	tabular	0
+digits	log	bold 18px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	4.254
+digits	log	800 26px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	6.145
+digits	log	bold 12px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	2.836
+digits	log	bold 15px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	3.545
+digits	log	bold 40px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	9.453
+digits	log	600 18px Bahnschrift, "Segoe UI", "Helvetica Neue", Arial, sans-serif	proportional	4.254
+measure	step-time	play	0.201	11.000	440
+lane	play	stop	7.3	5079
+console	play	0	[.WebGL-0x9f400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x9f400607600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	canvas	738,377,776,387	19.5	10.79	inside	Saber
+text	play	canvas	650,382,696,392	19.5	10.79	inside	Kestrel
+text	play	canvas	624,18,657,31	25.5	18.52	inside	9:54
+text	play	canvas	425,21,465,30	18.0	14.68	inside	GHOST
+text	play	canvas	805,21,856,30	18.0	5.77	inside	VANDAL
+text	play	canvas	587,38,599,56	36.0	14.68	inside	0
+text	play	canvas	681,38,693,56	36.0	5.77	inside	0
+text	play	canvas	630,45,649,54	18.0	7.87	inside	200
+text	play	canvas	578,90,589,101	21.0	9.48	inside	A
+text	play	canvas	635,90,645,101	21.0	9.48	inside	B
+text	play	canvas	691,90,700,101	21.0	9.48	inside	C
+text	play	canvas	52,532,61,541	18.0	8.04	inside	A
+text	play	canvas	102,522,110,531	18.0	4.85	inside	B
+text	play	canvas	149,512,157,521	18.0	9.72	inside	C
+text	play	canvas	25,625,34,634	18.0	7.84	inside	N
+text	play	canvas	381,685,404,696	21.0	19.07	inside	100
+text	play	canvas	1030,621,1129,632	21.0	7.89	inside	KV-9 CARBINE
+text	play	canvas	1118,634,1160,662	55.5	18.63	inside	24
+text	play	canvas	1167,649,1208,666	25.5	7.89	inside	/ 120
+text	play	canvas	984,580,1028,589	18.0	18.62	inside	COMMS
+text	play	canvas	1090,580,1113,589	18.0	18.62	inside	EXO
+text	play	canvas	1196,580,1247,589	18.0	18.62	inside	DAMPER
+screen	play	drawn
+shot	play	prototypes/signal-war/evidence/play.png
+responds	changed	98

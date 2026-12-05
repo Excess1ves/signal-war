@@ -1,0 +1,149 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-05 15:00:45"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "Look: Ghost Signal's look, kept: high-detail 3D near-future megacity at night in the rain, neon on wet asphalt, fully modelled soldiers with visible gear, detailed guns with a glowing ammo counter. New: three relay masts with dishes and a beacon that glows cyan (yours) or red (theirs), holo letters A/B/C above them; teammates with cyan name tags and armbands, enemies red; gear crates where soldiers fall. Every figure drawn, no emoji, no plain circles. *(provisional)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: Call of Duty 4 multiplayer (UAV as information, create-a-class, rank-ups and the one-more-match loop, Domination's three points); Ghost Signal (gear as perks) *(guessed)*."
+  - id: L3
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "View: 3D · Camera: first person, as Ghost Signal."
+  - id: F1
+    result: pass
+    evidence: "evidence/results.png"
+    item: "6v6 team deathmatch: you + 5 bot teammates vs 6 bots; cyan / red name tags and armbands; team scoreboard"
+  - id: F2
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "Three relays (A/B/C): stand in the ring to capture; each held relay ticks score and sends a radar sweep every 10 s that puts enemies on your team's minimap; holding two or more adds enemy footstep markers"
+  - id: F3
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "Gear perks from Ghost Signal plus a third head piece, the Jammer Headset (hidden from sweeps and drones)"
+  - id: F4
+    result: pass
+    evidence: "index.html:454"
+    item: "Gear salvage: fallen soldiers drop a gear crate; hold F to swap one piece into your matching slot"
+  - id: F5
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "Killstreak: recon drone at 3 kills in a row, sweeps the map for 15 s"
+  - id: F6
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "XP and ranks saved in this browser: each rank unlocks a gear piece or gun variant, shown on the loadout"
+  - id: F7
+    result: pass
+    evidence: "js/game.js"
+    item: "Team bots that push relays in groups of 2-3, flank, and pick up gear themselves"
+  - id: S1
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "radio relays (Signal War) · in the slice"
+  - id: S2
+    result: pass
+    evidence: "index.html:454"
+    item: "take gear from kills (Salvage Run) · in the slice"
+  - id: S3
+    result: pass
+    evidence: "evidence/results.png"
+    item: "rank-ups and unlocks (the one-more-match loop) · in the slice *(guessed)*"
+  - id: S4
+    result: pass
+    evidence: "js/game.js"
+    item: "killstreaks · thin stand-in *(guessed)*"
+  - id: S5
+    result: pass
+    evidence: "evidence/results.png"
+    item: "multiplayer · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "evidence/loadout.png"
+    item: "Loadout shows your three gear slots and your rank (Rank 1, 0 XP) with the next unlock."
+  - id: M2
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Deploy with 5 bot teammates in the west courtyard; teammates call \"Moving on B\" and push out; the HUD shows relays A, B, C in grey."
+  - id: M3
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "You sprint to the nearest relay and stand in its ring; it fills cyan, captured, \"+50\", and a radar sweep pulses enemy red dots onto your minimap."
+  - id: M4
+    result: pass
+    evidence: "index.html:454"
+    item: "You follow a dot round a corner and win the fight; the enemy drops a gear crate; holding F shows their Jammer Headset; you take it, your head slot changes, and the enemy's sweeps stop seeing you."
+  - id: M5
+    result: not_run
+    mark: not assessed
+    why: "the payoff moment is a feeling during play; only the person's play can show it"
+    item: "The hook pays off at the first sweep that shows you an enemy before they show themselves."
+  - id: C1
+    result: pass
+    evidence: "evidence/relay.png"
+    item: "First fight within 30 seconds at the nearest relay."
+  - id: C2
+    result: pass
+    evidence: "js/game.js"
+    item: "Enemy bots move in groups of 2-3, contest relays, flank down alleys and throw frags from minute two; some wear Jammers, so sweeps miss them."
+  - id: C3
+    result: pass
+    evidence: "js/game.js"
+    item: "Losing a relay hands the enemy sweeps of you."
+  - id: C4
+    result: pass
+    evidence: "js/game.js"
+    item: "A death costs a 3-second respawn, your streak, and drops your gear for anyone to take."
+  - id: C5
+    result: pass
+    evidence: "evidence/results.png"
+    item: "A lost match still pays XP."
+  - id: C6
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Regular by default; Recruit / Veteran on the title."
+  - id: C7
+    result: not_run
+    mark: not assessed
+    why: "a \"(provisional)\" marker, not a sentence"
+    item: "*(provisional)*"
+measures:
+  - id: step-time
+    value: 11.000
+    unit: ms
+    by: browser
+    detail: "mean 0.201 ms, slowest 11.000 ms, 440 steps"
